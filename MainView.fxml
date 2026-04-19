@@ -1,0 +1,220 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.image.*?>
+<?import javafx.geometry.*?>
+
+
+<VBox xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="MainApp.MainController"
+      fx:id="rootVBox"
+      spacing="0"
+      style="-fx-background-color: #f0f4f8;">
+
+    
+    <MenuBar>
+
+        <Menu text="File">
+            <MenuItem text="Exit" onAction="#handleExit"/>
+        </Menu>
+
+        <Menu text="Appearance">
+            <Menu text="Font Family">
+                <MenuItem text="Arial"           onAction="#setFontArial"/>
+                <MenuItem text="Times New Roman"  onAction="#setFontTimes"/>
+                
+            </Menu>
+            <Menu text="Font Size">
+                <MenuItem text="Small  (12px)"   onAction="#setFontSizeSmall"/>
+                <MenuItem text="Medium (16px)"   onAction="#setFontSizeMedium"/>
+                <MenuItem text="Large  (20px)"   onAction="#setFontSizeLarge"/>
+            </Menu>
+            <Menu text="Font Style">
+                <MenuItem text="Normal"  onAction="#setFontStyleNormal"/>
+                <MenuItem text="Bold"    onAction="#setFontStyleBold"/>
+                <MenuItem text="Italic"  onAction="#setFontStyleItalic"/>
+            </Menu>
+        </Menu>
+
+        <Menu text="Help">
+            <MenuItem text="About" onAction="#handleAbout"/>
+        </Menu>
+
+    </MenuBar>
+
+   
+    <ScrollPane fitToWidth="true"
+                style="-fx-background-color: transparent; -fx-background: transparent;"
+                VBox.vgrow="ALWAYS">
+        <VBox spacing="18" style="-fx-padding: 20 25 20 25;">
+
+         
+            <Label text="Job Application Form"
+                   style="-fx-font-size: 24px; -fx-font-weight: bold; -fx-text-fill: #2c3e50;"/>
+
+            
+            <TitledPane text="1 · Personal Information" collapsible="false"
+                        style="-fx-font-size: 13px; -fx-font-weight: bold;">
+                <GridPane hgap="12" vgap="12" style="-fx-padding: 14;">
+                    <columnConstraints>
+                        <ColumnConstraints minWidth="130" prefWidth="130"/>
+                        <ColumnConstraints hgrow="ALWAYS"/>
+                        <ColumnConstraints minWidth="130" prefWidth="130"/>
+                        <ColumnConstraints hgrow="ALWAYS"/>
+                    </columnConstraints>
+
+                   
+                    <Label text="Full Name :"
+                           style="-fx-font-weight: bold;"
+                           GridPane.columnIndex="0" GridPane.rowIndex="0"/>
+                    <TextField fx:id="fullNameField" promptText="Enter your full name"
+                               GridPane.columnIndex="1" GridPane.rowIndex="0"/>
+
+                    <Label text="Phone Number :"
+                           style="-fx-font-weight: bold;"
+                           GridPane.columnIndex="2" GridPane.rowIndex="0"/>
+                    <TextField fx:id="phoneField" promptText="e.g. 059-1234567"
+                               GridPane.columnIndex="3" GridPane.rowIndex="0"/>
+
+                    
+                    <Label text="Address :"
+                           style="-fx-font-weight: bold;"
+                           GridPane.columnIndex="0" GridPane.rowIndex="1"/>
+                    <TextField fx:id="addressField" promptText="Enter your address"
+                               GridPane.columnIndex="1" GridPane.rowIndex="1"
+                               GridPane.columnSpan="3"/>
+
+                   
+                    <Label text="Marital Status :"
+                           style="-fx-font-weight: bold;"
+                           GridPane.columnIndex="0" GridPane.rowIndex="2"/>
+                    <HBox spacing="18" alignment="CENTER_LEFT"
+                          GridPane.columnIndex="1" GridPane.rowIndex="2"
+                          GridPane.columnSpan="3">
+                        <RadioButton fx:id="singleRadio"   text="Single"/>
+                        <RadioButton fx:id="marriedRadio"  text="Married"/>
+                        <RadioButton fx:id="divorcedRadio" text="Divorced"/>
+                    </HBox>
+
+                    
+                    <Label text="Birthdate :"
+                           style="-fx-font-weight: bold;"
+                           GridPane.columnIndex="0" GridPane.rowIndex="3"/>
+                    <DatePicker fx:id="birthdatePicker" promptText="Select date"
+                                GridPane.columnIndex="1" GridPane.rowIndex="3"/>
+                </GridPane>
+            </TitledPane>
+
+            
+            <TitledPane text="2 · Profile Image" collapsible="false"
+                        style="-fx-font-size: 13px; -fx-font-weight: bold;">
+                <HBox spacing="20" alignment="CENTER_LEFT" style="-fx-padding: 14;">
+                    <!-- Image preview -->
+                    <ImageView fx:id="profileImageView"
+                               fitWidth="110" fitHeight="110"
+                               preserveRatio="true"
+                               style="-fx-border-color: #aaaaaa; -fx-border-width: 1;
+                                      -fx-background-color: #eeeeee;"/>
+                    <VBox spacing="8" alignment="CENTER_LEFT">
+                        <Label text="Accepted formats: .jpg  .jpeg  .png"
+                               style="-fx-text-fill: #777777; -fx-font-size: 12px;"/>
+                        <Button text="Upload Image"
+                                onAction="#handleUploadImage"
+                                style="-fx-background-color: #2980b9; -fx-text-fill: white;
+                                       -fx-padding: 7 18; -fx-background-radius: 5;
+                                       -fx-font-size: 13px;"/>
+                    </VBox>
+                </HBox>
+            </TitledPane>
+
+            
+            <TitledPane text="3 · Skills" collapsible="false"
+                        style="-fx-font-size: 13px; -fx-font-weight: bold;">
+                <HBox spacing="12" alignment="CENTER" style="-fx-padding: 14;">
+
+                    <!-- Available Skills -->
+                    <VBox spacing="5" HBox.hgrow="ALWAYS">
+                        <Label text="Available Skills"
+                               style="-fx-font-weight: bold; -fx-text-fill: #555555;"/>
+                        <ListView fx:id="availableSkillsList" prefHeight="150"/>
+                    </VBox>
+
+                    <!-- Arrow Buttons -->
+                    <VBox spacing="10" alignment="CENTER" minWidth="60">
+                        <Button text="  →  " onAction="#handleMoveToSelected"
+                                style="-fx-font-size: 15px; -fx-background-color: #27ae60;
+                                       -fx-text-fill: white; -fx-background-radius: 5;
+                                       -fx-padding: 6 10;"/>
+                        <Button text="  ←  " onAction="#handleMoveToAvailable"
+                                style="-fx-font-size: 15px; -fx-background-color: #c0392b;
+                                       -fx-text-fill: white; -fx-background-radius: 5;
+                                       -fx-padding: 6 10;"/>
+                    </VBox>
+
+                    <!-- Selected Skills -->
+                    <VBox spacing="5" HBox.hgrow="ALWAYS">
+                        <Label text="Selected Skills"
+                               style="-fx-font-weight: bold; -fx-text-fill: #27ae60;"/>
+                        <ListView fx:id="selectedSkillsList" prefHeight="150"/>
+                    </VBox>
+
+                </HBox>
+            </TitledPane>
+
+           
+            <TitledPane text="4 · Cover Letter" collapsible="false"
+                        style="-fx-font-size: 13px; -fx-font-weight: bold;">
+                <VBox spacing="10" style="-fx-padding: 14;">
+
+                    <Button text="Upload Cover Letter (.txt)"
+                            onAction="#handleUploadCoverLetter"
+                            style="-fx-background-color: #8e44ad; -fx-text-fill: white;
+                                   -fx-padding: 7 18; -fx-background-radius: 5;
+                                   -fx-font-size: 13px;"/>
+
+                    <TextArea fx:id="coverLetterArea"
+                              promptText="Cover letter content will appear here after uploading..."
+                              prefRowCount="7"
+                              wrapText="true"/>
+
+                    <!-- Font size slider row -->
+                    <HBox spacing="12" alignment="CENTER_LEFT">
+                        <Label text="Letter Font Size:"
+                               style="-fx-font-weight: bold;"/>
+                        <Slider fx:id="fontSizeSlider"
+                                min="10" max="30" value="14"
+                                showTickLabels="true" showTickMarks="true"
+                                majorTickUnit="5" snapToTicks="false"
+                                prefWidth="240"/>
+                        <Label fx:id="fontSizeLabel" text="14 px"
+                               style="-fx-text-fill: #333333;"/>
+                    </HBox>
+
+                </VBox>
+            </TitledPane>
+
+            <TitledPane text="5 · Form Appearance" collapsible="false"
+                          style="-fx-font-size: 13px; -fx-font-weight: bold;">
+                <HBox spacing="14" alignment="CENTER_LEFT" style="-fx-padding: 14;">
+                    <Label text="Background Color:"
+                           style="-fx-font-weight: bold;"/>
+                    <ColorPicker fx:id="bgColorPicker" onAction="#handleColorChange"/>
+                    <Label text="Choose a color to change the form background"
+                           style="-fx-text-fill: #888888; -fx-font-style: italic;"/>
+                </HBox>
+            </TitledPane>
+
+            <HBox alignment="CENTER" style="-fx-padding: 8 0 24 0;">
+                <Button text="Save Application"
+                        onAction="#handleSave"
+                        prefWidth="220" prefHeight="44"
+                        style="-fx-background-color: #2c3e50; -fx-text-fill: white;
+                               -fx-font-size: 15px; -fx-font-weight: bold;
+                               -fx-background-radius: 8;"/>
+            </HBox>
+
+        </VBox>
+    </ScrollPane>
+
+</VBox>
